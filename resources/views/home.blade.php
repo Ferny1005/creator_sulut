@@ -204,6 +204,7 @@
         }
         .program-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
         .program-image-placeholder { display: grid; min-height: 150px; aspect-ratio: 16 / 9; place-items: center; margin: 0 0 20px; overflow: hidden; border: 1px solid rgba(33, 79, 58, .1); border-radius: 12px; background: radial-gradient(circle at 18% 20%, rgba(214,239,132,.3), transparent 36%), linear-gradient(135deg, #e1e9dc, #f3efe3 55%, #f4e4d8); color: var(--green); }
+        .program-image-placeholder img { width: 100%; height: 100%; object-fit: cover; }
         .program-image-placeholder span { padding: 8px 12px; border-radius: 999px; background: rgba(255, 254, 250, .78); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
         .program-card h3 { margin: 0; font-family: var(--serif); font-size: 27px; font-weight: 400; letter-spacing: -.025em; line-height: 1.2; }
         .program-card p { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
@@ -211,10 +212,15 @@
         .partners { padding: 112px 0 116px; }
         .partners-copy .section-heading { max-width: 700px; }
         .partners-copy .section-copy { max-width: 700px; }
-        .partner-logo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 36px; }
-        .partner-logo-placeholder { display: grid; min-height: 98px; place-items: center; padding: 16px; border: 1px solid var(--line); border-radius: 15px; background: var(--white); color: var(--ink); text-align: center; font-size: 14px; font-weight: 700; box-shadow: 0 7px 22px rgba(23, 36, 29, .04); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
-        .partner-logo-placeholder:hover { transform: translateY(-4px); border-color: rgba(33, 79, 58, .22); box-shadow: 0 15px 28px rgba(23, 36, 29, .08); }
-        .partner-logo-placeholder img { width: 100%; max-width: 150px; height: 66px; object-fit: contain; }
+        .partner-logo-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 36px; justify-items: center; }
+        .partner-logo-placeholder { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 82px; padding: 8px 2px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); text-align: center; font-size: 14px; font-weight: 700; box-shadow: 0 5px 16px rgba(23, 36, 29, .035); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease; }
+        .partner-logo-placeholder:hover,
+        .partner-logo-placeholder:focus-within,
+        .partner-logo-placeholder:active { transform: translateY(-4px); border-color: rgba(33, 79, 58, .22); background: #fbfdfb; box-shadow: 0 15px 28px rgba(23, 36, 29, .08); }
+        .partner-logo-placeholder img { display: block; width: 100%; max-width: 150px; height: 58px; margin: auto; padding: 0 2px; object-fit: contain; transition: transform .22s ease, filter .22s ease; }
+        .partner-logo-placeholder:hover img,
+        .partner-logo-placeholder:focus-within img,
+        .partner-logo-placeholder:active img { transform: scale(1.06); filter: saturate(1.08); }
         .partner-logo-note { margin: 13px 0 0; color: var(--muted); font-size: 12px; }
 
         .donors { padding: 88px 0; background: var(--green-dark); color: white; }
@@ -543,19 +549,25 @@
                 </div>
                 <div class="program-grid">
                     <article class="program-card">
-                        <div class="program-image-placeholder" role="img" aria-label="Program picture placeholder" data-i18n-aria-label="programs.imagePlaceholder"><span aria-hidden="true" data-i18n="programs.addPicture">Add program picture</span></div>
-                        <h3 data-i18n="programs.creativeTitle">Creative enterprise</h3>
-                        <p data-i18n="programs.creativeDescription">Help creators shape ideas into sustainable ventures, with practical business skills and space to experiment.</p>
+                        <div class="program-image-placeholder">
+                            <img src="{{ asset('images/programs/MAPALUS 2026 Accelerating Farmers and MSMEs in North Sulawesi.jpeg') }}" alt="MAPALUS 2026 program for farmers and MSMEs in North Sulawesi">
+                        </div>
+                        <h3 data-i18n="programs.creativeTitle">MAPALUS 2026: Accelerating Farmers and MSMEs in North Sulawesi</h3>
+                        <p data-i18n="programs.creativeDescription">A collaborative forum rooted in the local spirit of mutual cooperation (mapalus) to achieve regional economic independence. Carrying the slogan "Collaborating Together Toward North Sulawesi's Economic Independence," the program unites farmers, MSME entrepreneurs, government representatives, communities, the private sector, and youth through strategic dialogue sessions and field visits to leading enterprise hubs to foster inclusive, adaptive, and competitive local economic growth.</p>
                     </article>
                     <article class="program-card">
-                        <div class="program-image-placeholder" role="img" aria-label="Program picture placeholder" data-i18n-aria-label="programs.imagePlaceholder"><span aria-hidden="true" data-i18n="programs.addPicture">Add program picture</span></div>
-                        <h3 data-i18n="programs.digitalTitle">Digital skills &amp; innovation</h3>
-                        <p data-i18n="programs.digitalDescription">Explore useful tools and new ways of working that help local talent reach audiences and opportunities.</p>
+                        <div class="program-image-placeholder">
+                            <img src="{{ asset('images/programs/AI Ignition Program North Sulawesi.jpeg') }}" alt="AI Ignition Program in North Sulawesi">
+                        </div>
+                        <h3 data-i18n="programs.digitalTitle">AI Ignition Program North Sulawesi</h3>
+                        <p data-i18n="programs.digitalDescription">A capacity-building initiative focused on artificial intelligence literacy and practical adoption, designed to equip youth talent, MSME entrepreneurs, and communities in North Sulawesi with hands-on technological skills. Through interactive training sessions and applied mentoring, the program empowers participants to integrate AI solutions into their daily workflows to boost productivity, drive business innovation, and strengthen the competitiveness of the region's digital ecosystem.</p>
                     </article>
                     <article class="program-card">
-                        <div class="program-image-placeholder" role="img" aria-label="Program picture placeholder" data-i18n-aria-label="programs.imagePlaceholder"><span aria-hidden="true" data-i18n="programs.addPicture">Add program picture</span></div>
-                        <h3 data-i18n="programs.communityTitle">Community &amp; collaboration</h3>
-                        <p data-i18n="programs.communityDescription">Bring people and organizations together to share knowledge, build partnerships, and create more together.</p>
+                        <div class="program-image-placeholder">
+                            <img src="{{ asset('images/programs/IMA High Street Market.jpeg') }}" alt="IMA High Street Market program">
+                        </div>
+                        <h3 data-i18n="programs.communityTitle">IMA High Street Market</h3>
+                        <p data-i18n="programs.communityDescription">An annual lifestyle festival and creative bazaar in Manado, bringing together local MSMEs, creative brands, and communities in one dynamic collaborative space. Embracing a modern high-street concept, the event features a curated showcase of fashion, contemporary culinary delights, crafts, live music, and interactive entertainment designed to accelerate North Sulawesi's creative economy while serving as a premier weekend destination for the people of Manado.</p>
                     </article>
                 </div>
             </div>
@@ -774,12 +786,12 @@
             "programs.heading": "Dukungan nyata untuk mewujudkan kreativitas.",
             "programs.imagePlaceholder": "Tempat foto program",
             "programs.addPicture": "Tambahkan foto program",
-            "programs.creativeTitle": "Usaha kreatif",
-            "programs.creativeDescription": "Membantu para kreator mengembangkan gagasan menjadi usaha berkelanjutan melalui keterampilan bisnis praktis dan ruang untuk bereksperimen.",
-            "programs.digitalTitle": "Keterampilan digital & inovasi",
-            "programs.digitalDescription": "Mengeksplorasi perangkat dan cara kerja baru yang membantu talenta lokal menjangkau audiens serta berbagai peluang.",
-            "programs.communityTitle": "Komunitas & kolaborasi",
-            "programs.communityDescription": "Mempertemukan masyarakat dan organisasi untuk berbagi pengetahuan, membangun kemitraan, dan berkarya bersama.",
+            "programs.creativeTitle": "MAPALUS 2026: Mempercepat Pertumbuhan Petani dan UMKM di Sulawesi Utara",
+            "programs.creativeDescription": "Forum kolaboratif yang berakar pada semangat gotong royong lokal (mapalus) untuk mencapai kemandirian ekonomi kawasan. Dengan slogan \"Berkolaborasi Bersama Menuju Kemandirian Ekonomi Sulawesi Utara,\" program ini menyatukan petani, pengusaha UMKM, perwakilan pemerintah, komunitas, sektor swasta, dan generasi muda melalui sesi dialog strategis serta kunjungan lapangan ke pusat-pusat usaha unggulan guna mendorong pertumbuhan ekonomi lokal yang inklusif, adaptif, dan kompetitif.",
+            "programs.digitalTitle": "Program AI Ignition Sulawesi Utara",
+            "programs.digitalDescription": "Inisiatif pengembangan kapasitas yang berfokus pada literasi kecerdasan buatan dan penerapannya secara praktis untuk membekali talenta muda, pengusaha UMKM, dan komunitas di Sulawesi Utara dengan keterampilan teknologi langsung. Melalui pelatihan interaktif dan pendampingan terapan, program ini memberdayakan peserta untuk mengintegrasikan solusi AI ke dalam alur kerja sehari-hari guna meningkatkan produktivitas, mendorong inovasi bisnis, dan memperkuat daya saing ekosistem digital kawasan.",
+            "programs.communityTitle": "IMA High Street Market",
+            "programs.communityDescription": "Festival gaya hidup tahunan dan bazar kreatif di Manado yang mempertemukan UMKM lokal, merek kreatif, dan komunitas dalam satu ruang kolaboratif yang dinamis. Mengusung konsep high street modern, acara ini menghadirkan showcase fashion, kuliner kekinian, kerajinan, musik live, dan hiburan interaktif yang dikurasi untuk mempercepat ekonomi kreatif Sulawesi Utara sekaligus menjadi destinasi akhir pekan utama bagi masyarakat Manado.",
             "partners.eyebrow": "Mitra kami",
             "partners.heading": "Kolaborasi membantu kita berkembang.",
             "partners.description": "Ekonomi kreatif yang berkembang membutuhkan dukungan seluruh ekosistem. Kami menyambut organisasi yang ingin menyumbangkan waktu, pengalaman, dan gagasan untuk komunitas kreatif Sulawesi Utara.",
