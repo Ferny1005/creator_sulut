@@ -380,7 +380,7 @@
     <header class="site-header">
         <div class="container nav-wrap">
             <a class="brand" href="#home" aria-label="CREATOR home" data-i18n-aria-label="brandHome">
-                <img src="{{ asset('images/creator-logo.jpg') }}" alt="CREATOR logo" data-i18n-alt="brandLogoAlt">
+                <img src="{{ asset('images/creator-logo.png') }}" alt="CREATOR logo" data-i18n-alt="brandLogoAlt">
                 <span class="brand-name">
                     <strong data-i18n="brandName">Creative Economy Accelerator</strong>
                 </span>
@@ -452,7 +452,7 @@
                 <div class="about-side">
                     <span class="eyebrow" data-i18n="about.eyebrow">Who we are</span>
                     <div class="about-mark">
-                        <img src="{{ asset('images/creator-logo.jpg') }}" alt="Creative Economy Accelerator logo" data-i18n-alt="about.logoAlt">
+                        <img src="{{ asset('images/creator-logo.png') }}" alt="Creative Economy Accelerator logo" data-i18n-alt="about.logoAlt">
                     </div>
                     <div class="details-placeholder">
                         <strong data-i18n="about.documents">Organization documents</strong>
