@@ -464,7 +464,7 @@
                     <h2 class="section-heading" data-i18n="about.heading">A membership-based association strengthening North Sulawesi’s creative economy.</h2>
                 </div>
                 <div class="about-body">
-                    <p data-i18n="about.descriptionOne">Founded in 2020, Akselerator Ekonomi Kreatif (Creative Economy Accelerator, or CREATOR) is a membership-based association in North Sulawesi, Indonesia. It was established to bring creative entrepreneurs together, strengthen their business capabilities, and support their contribution to regional development.</p>
+                    <p data-i18n="about.descriptionOne">Founded in 2021, Akselerator Ekonomi Kreatif (Creative Economy Accelerator, or CREATOR) is a membership-based association in North Sulawesi, Indonesia. It was established to bring creative entrepreneurs together, strengthen their business capabilities, and support their contribution to regional development.</p>
                     <p data-i18n="about.descriptionTwo">CREATOR promotes entrepreneurship that is environmentally responsible and expands economic opportunities for local communities.</p>
                     <div class="values">
                         <div class="value"><strong data-i18n="about.valueOne">People first</strong><span data-i18n="about.valueOneDescription">Make space for local talent.</span></div>
@@ -506,19 +506,19 @@
                 </div>
                 <div class="team-grid">
                     <article class="team-card">
-                        <img src="{{ asset('images/teams/andria-wahyudi.jpg') }}" alt="Andria Kusuma Wahyudi, S.Kom., M.Eng." data-i18n-alt="team.andriaAlt">
-                        <div class="team-card-content">
-                            <span class="team-card-role" data-i18n="team.andriaRole">Vice President, Technology &amp; Innovation</span>
-                            <h3>Andria Kusuma Wahyudi, S.Kom., M.Eng.</h3>
-                            <p data-i18n="team.andriaBio">Andria Kusuma Wahyudi, S.Kom., M.Eng. serves as Vice President of Technology &amp; Innovation at the Creative Economy Accelerator (CREATOR) in North Sulawesi, Indonesia. He is the Founder and CEO of BigDade Studio, a Manado-based game development and intellectual property studio, and a lecturer and researcher in the Faculty of Computer Science at Universitas Klabat (UNKLAB). He brings experience in game development, computer graphics, and product research to CREATOR’s work on digital innovation for local creative enterprises.</p>
-                        </div>
-                    </article>
-                    <article class="team-card">
                         <img src="{{ asset('images/teams/lady-grace.png') }}" alt="Dr. Lady Grace Jane Giroth" data-i18n-alt="team.ladyAlt">
                         <div class="team-card-content">
                             <span class="team-card-role" data-i18n="team.ladyRole">Chairperson, CREATOR</span>
                             <h3>Dr. Lady Grace Jane Giroth, S.S., M.Si., M.Pd.</h3>
                             <p data-i18n="team.ladyBio">Dr. Lady Grace Jane Giroth, S.S., M.Si., M.Pd. serves as Chairperson of the Creative Economy Accelerator (CREATOR) in North Sulawesi and lectures in Political Science at Universitas Pembangunan Indonesia Manado. She holds a doctorate in Educational Management from Universitas Negeri Manado. As an academic and entrepreneur, she leads CREATOR’s efforts to bring together creative businesses, community organizations, universities, government agencies, and industry partners to strengthen local enterprises, expand digital and AI literacy, and support the growth of North Sulawesi’s creative economy.</p>
+                        </div>
+                    </article>
+                    <article class="team-card">
+                        <img src="{{ asset('images/teams/andria-wahyudi.jpg') }}" alt="Andria Kusuma Wahyudi, S.Kom., M.Eng." data-i18n-alt="team.andriaAlt">
+                        <div class="team-card-content">
+                            <span class="team-card-role" data-i18n="team.andriaRole">Vice President, Technology &amp; Innovation</span>
+                            <h3>Andria Kusuma Wahyudi, S.Kom., M.Eng.</h3>
+                            <p data-i18n="team.andriaBio">Andria Kusuma Wahyudi, S.Kom., M.Eng. serves as Vice President of Technology &amp; Innovation at the Creative Economy Accelerator (CREATOR) in North Sulawesi, Indonesia. He is the Founder and CEO of BigDade Studio, a Manado-based game development and intellectual property studio, and a lecturer and researcher in the Faculty of Computer Science at Universitas Klabat (UNKLAB). He brings experience in game development, computer graphics, and product research to CREATOR’s work on digital innovation for local creative enterprises.</p>
                         </div>
                     </article>
                     <article class="team-card">
@@ -810,7 +810,7 @@
             "about.eyebrow": "Tentang kami",
             "donors.financialReport": "Lihat laporan keuangan (PDF)",
             "about.heading": "Perkumpulan berbasis keanggotaan yang memperkuat ekonomi kreatif Sulawesi Utara.",
-            "about.descriptionOne": "Didirikan pada tahun 2020, Akselerator Ekonomi Kreatif (CREATOR) adalah perkumpulan berbasis keanggotaan di Sulawesi Utara, Indonesia. Organisasi ini dibentuk untuk menyatukan para pelaku usaha kreatif, memperkuat kemampuan usaha mereka, dan mendukung kontribusi mereka terhadap pembangunan daerah.",
+            "about.descriptionOne": "Didirikan pada tahun 2021, Akselerator Ekonomi Kreatif (CREATOR) adalah perkumpulan berbasis keanggotaan di Sulawesi Utara, Indonesia. Organisasi ini dibentuk untuk menyatukan para pelaku usaha kreatif, memperkuat kemampuan usaha mereka, dan mendukung kontribusi mereka terhadap pembangunan daerah.",
             "about.descriptionTwo": "CREATOR mendorong kewirausahaan yang bertanggung jawab terhadap lingkungan serta memperluas peluang ekonomi bagi masyarakat lokal.",
             "about.valueOne": "Utamakan masyarakat",
             "about.valueOneDescription": "Buka ruang bagi talenta lokal.",
