@@ -145,16 +145,10 @@
         .ticker-item::before { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); content: ""; }
 
         .about { padding: 118px 0 126px; background: linear-gradient(180deg, var(--paper), #fbfcf8 48%, var(--paper)); }
-        .about-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 100px; align-items: start; }
+        .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: start; }
         .about-side { padding-top: 8px; }
-        .about-mark { display: flex; width: 160px; min-height: 105px; align-items: center; justify-content: center; margin: 36px 0 0; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); box-shadow: var(--shadow-soft); }
-        .about-mark img { width: 100%; }
-        .details-placeholder { max-width: 320px; margin-top: 18px; padding: 17px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.82); box-shadow: var(--shadow-soft); }
-        .details-placeholder strong { display: block; color: var(--green); font-size: 12px; }
-        .details-placeholder a { display: inline-block; margin-top: 6px; color: var(--green); font-size: 11px; font-weight: 700; line-height: 1.5; text-decoration: underline; text-underline-offset: 3px; }
-        .details-placeholder a:hover { color: var(--orange); }
+        .about-side .section-heading { max-width: 470px; margin-top: 20px; font-size: clamp(34px, 4.2vw, 52px); }
         .about-body { padding-top: 2px; }
-        .about-body .section-heading { max-width: 660px; font-size: clamp(38px, 5vw, 60px); }
         .about-body p { max-width: 650px; color: var(--muted); }
         .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 38px; }
         .value { min-width: 0; padding: 16px 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.76); }
@@ -212,8 +206,14 @@
         .partners { padding: 112px 0 116px; }
         .partners-copy .section-heading { max-width: 700px; }
         .partners-copy .section-copy { max-width: 700px; }
-        .partner-logo-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 36px; justify-items: center; }
-        .partner-logo-placeholder { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 82px; padding: 8px 2px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); text-align: center; font-size: 14px; font-weight: 700; box-shadow: 0 5px 16px rgba(23, 36, 29, .035); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease; }
+        .partner-logo-marquee { display: grid; gap: 14px; overflow: hidden; margin-top: 36px; }
+        .partner-logo-row { overflow: hidden; }
+        .partner-logo-track { display: flex; width: max-content; animation: partner-logo-scroll 75s linear infinite; }
+        .partner-logo-row:nth-child(even) .partner-logo-track { animation-direction: reverse; }
+        .partner-logo-group { display: flex; flex: none; gap: 14px; padding-right: 14px; }
+        .partner-logo-placeholder { display: flex; flex: 0 0 176px; align-items: center; justify-content: center; min-height: 82px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); text-align: center; font-size: 14px; font-weight: 700; box-shadow: 0 5px 16px rgba(23, 36, 29, .035); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease; }
+        .partner-logo-marquee:hover .partner-logo-track,
+        .partner-logo-marquee:focus-within .partner-logo-track { animation-play-state: paused; }
         .partner-logo-placeholder:hover,
         .partner-logo-placeholder:focus-within,
         .partner-logo-placeholder:active { transform: translateY(-4px); border-color: rgba(33, 79, 58, .22); background: #fbfdfb; box-shadow: 0 15px 28px rgba(23, 36, 29, .08); }
@@ -222,12 +222,14 @@
         .partner-logo-placeholder:focus-within img,
         .partner-logo-placeholder:active img { transform: scale(1.06); filter: saturate(1.08); }
         .partner-logo-note { margin: 13px 0 0; color: var(--muted); font-size: 12px; }
+        @keyframes partner-logo-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
         .donors { padding: 88px 0; background: var(--green-dark); color: white; }
         .donors-grid { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 70px; }
         .donors .eyebrow { color: var(--lime); }
         .donors-copy .section-heading { max-width: 560px; margin-top: 15px; }
         .donors-copy p { max-width: 510px; margin: 0; color: rgba(255,255,255,.72); }
+        .donor-report { margin-top: 20px; color: var(--lime); }
         .donor-account { padding: 34px; border: 1px solid rgba(255,255,255,.65); border-radius: 20px; background: linear-gradient(145deg, #fff, #f7f9f2); color: var(--ink); text-align: center; box-shadow: 0 18px 48px rgba(0,0,0,.14); }
         .bank-logo { display: block; width: 190px; height: 70px; margin: 0 auto 12px; object-fit: cover; object-position: center; }
         .donor-account-label { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
@@ -284,7 +286,7 @@
             .impact-row { gap: 32px; }
             .purpose-grid { gap: 30px; }
             .team-card-content { padding: 17px 16px 19px; }
-            .partner-logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .partner-logo-placeholder { flex-basis: 160px; }
             .program-card { padding: 23px 20px; }
             .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
@@ -332,9 +334,7 @@
             .ticker-item:nth-child(n+3) { display: none; }
             .about { padding: 76px 0 82px; }
             .about-grid { grid-template-columns: 1fr; gap: 27px; }
-            .about-mark { width: 140px; min-height: 85px; margin-top: 22px; }
-            .details-placeholder { max-width: none; }
-            .about-body .section-heading { font-size: 42px; }
+            .about-side .section-heading { font-size: 42px; }
             .values { gap: 13px; }
             .value strong { font-size: 16px; }
             .value span { font-size: 11px; }
@@ -362,8 +362,9 @@
             .program-image-placeholder { min-height: 0; }
             .partners { padding: 78px 0 82px; }
             .partners-copy .section-heading { font-size: 43px; }
-            .partner-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
-            .partner-logo-placeholder { min-height: 82px; padding: 12px; font-size: 13px; }
+            .partner-logo-marquee { margin-top: 28px; }
+            .partner-logo-group { gap: 10px; padding-right: 10px; }
+            .partner-logo-placeholder { flex-basis: 148px; min-height: 82px; padding: 12px; font-size: 13px; }
             .donors { padding: 70px 0; }
             .donors-grid { grid-template-columns: 1fr; gap: 28px; }
             .donor-account { padding: 24px 20px; }
@@ -379,6 +380,9 @@
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+            .partner-logo-row { overflow-x: auto; }
+            .partner-logo-track { animation: none; }
+            .partner-logo-group[aria-hidden="true"] { display: none; }
         }
     </style>
 </head>
@@ -457,17 +461,9 @@
             <div class="container about-grid">
                 <div class="about-side">
                     <span class="eyebrow" data-i18n="about.eyebrow">Who we are</span>
-                    <div class="about-mark">
-                        <img src="{{ asset('images/creator-logo.png') }}" alt="Creative Economy Accelerator logo" data-i18n-alt="about.logoAlt">
-                    </div>
-                    <div class="details-placeholder">
-                        <strong data-i18n="about.documents">Organization documents</strong>
-                        <a href="{{ asset('files/sk-kumham-creator.pdf') }}" target="_blank" rel="noopener" data-i18n="about.skLink">View SK KUMHAM CREATOR (PDF)</a>
-                        <a href="{{ asset('files/akta-pendirian-perkumpulan-creator.pdf') }}" target="_blank" rel="noopener" data-i18n="about.aktaLink">View Akta Pendirian Perkumpulan CREATOR (PDF)</a>
-                    </div>
+                    <h2 class="section-heading" data-i18n="about.heading">A membership-based association strengthening North Sulawesi’s creative economy.</h2>
                 </div>
                 <div class="about-body">
-                    <h2 class="section-heading" data-i18n="about.heading">A membership-based association strengthening North Sulawesi’s creative economy.</h2>
                     <p data-i18n="about.descriptionOne">Founded in 2020, Akselerator Ekonomi Kreatif (Creative Economy Accelerator, or CREATOR) is a membership-based association in North Sulawesi, Indonesia. It was established to bring creative entrepreneurs together, strengthen their business capabilities, and support their contribution to regional development.</p>
                     <p data-i18n="about.descriptionTwo">CREATOR promotes entrepreneurship that is environmentally responsible and expands economic opportunities for local communities.</p>
                     <div class="values">
@@ -480,14 +476,12 @@
             <div class="container organization-details">
                 <section class="impact-row" aria-labelledby="impact-title">
                     <div>
-                        <span class="eyebrow" data-i18n="impact.eyebrow">Our Impact</span>
                         <h3 class="section-heading" id="impact-title" data-i18n="impact.heading">Growing the creative economy since 2021.</h3>
                     </div>
                     <p data-i18n="impact.description">Since 2021, CREATOR has contributed to the growth of North Sulawesi’s creative economy by helping local entrepreneurs strengthen their business capabilities, adopt digital tools, and connect with peers and potential partners. Its work has brought together creative businesses, communities, universities, government agencies, and industry partners to expand access to learning, collaboration, and market opportunities. These efforts support the development of stronger local enterprises and broader participation in the region’s creative economy.</p>
                 </section>
                 <div class="purpose-grid">
                     <section class="vision-card" aria-labelledby="vision-title">
-                        <span class="eyebrow" data-i18n="vision.eyebrow">Where we’re headed</span>
                         <h4 id="vision-title" data-i18n="vision.title">Vision</h4>
                         <p data-i18n="vision.description">An inclusive, competitive, and environmentally responsible creative economy that creates jobs and expands economic opportunities for local communities.</p>
                     </section>
@@ -512,6 +506,14 @@
                 </div>
                 <div class="team-grid">
                     <article class="team-card">
+                        <img src="{{ asset('images/teams/andria-wahyudi.jpg') }}" alt="Andria Kusuma Wahyudi, S.Kom., M.Eng." data-i18n-alt="team.andriaAlt">
+                        <div class="team-card-content">
+                            <span class="team-card-role" data-i18n="team.andriaRole">Vice President, Technology &amp; Innovation</span>
+                            <h3>Andria Kusuma Wahyudi, S.Kom., M.Eng.</h3>
+                            <p data-i18n="team.andriaBio">Andria Kusuma Wahyudi, S.Kom., M.Eng. serves as Vice President of Technology &amp; Innovation at the Creative Economy Accelerator (CREATOR) in North Sulawesi, Indonesia. He is the Founder and CEO of BigDade Studio, a Manado-based game development and intellectual property studio, and a lecturer and researcher in the Faculty of Computer Science at Universitas Klabat (UNKLAB). He brings experience in game development, computer graphics, and product research to CREATOR’s work on digital innovation for local creative enterprises.</p>
+                        </div>
+                    </article>
+                    <article class="team-card">
                         <img src="{{ asset('images/teams/lady-grace.png') }}" alt="Dr. Lady Grace Jane Giroth" data-i18n-alt="team.ladyAlt">
                         <div class="team-card-content">
                             <span class="team-card-role" data-i18n="team.ladyRole">Chairperson, CREATOR</span>
@@ -520,19 +522,11 @@
                         </div>
                     </article>
                     <article class="team-card">
-                        <img src="{{ asset('images/teams/andria-wahyudi.jpg') }}" alt="Andria Wahyudi" data-i18n-alt="team.andriaAlt">
-                        <div class="team-card-content">
-                            <span class="team-card-role" data-i18n="team.andriaRole">Vice President, Technology &amp; Innovation</span>
-                            <h3>Andria Wahyudi</h3>
-                            <p data-i18n="team.andriaBio">Andria Wahyudi serves as Vice President of Technology &amp; Innovation at the Creative Economy Accelerator (CREATOR) in North Sulawesi, Indonesia. He is the Founder and CEO of BigDade Studio, a Manado-based game development and intellectual property studio, and a lecturer and researcher in the Faculty of Computer Science at Universitas Klabat (UNKLAB). He brings experience in game development, computer graphics, and product research to CREATOR’s work on digital innovation for local creative enterprises.</p>
-                        </div>
-                    </article>
-                    <article class="team-card">
-                        <img src="{{ asset('images/teams/kenny-pinangkaan.jpeg') }}" alt="Kenny Christian Pinangkaan" data-i18n-alt="team.kennyAlt">
+                        <img src="{{ asset('images/teams/kenny-pinangkaan.jpeg') }}" alt="Kenny Christian Pinangkaan, S.T." data-i18n-alt="team.kennyAlt">
                         <div class="team-card-content">
                             <span class="team-card-role" data-i18n="team.kennyRole">Vice President, Business Development</span>
-                            <h3>Kenny Christian Pinangkaan</h3>
-                            <p data-i18n="team.kennyBio">Kenny Christian Pinangkaan is a North Sulawesi entrepreneur and the founder of Manarou Souvenir, a Manado-based business specializing in local food products and souvenirs. His professional experience spans product development, retail, and marketing for the tourism market. He has also contributed to local initiatives that help culinary entrepreneurs develop their businesses.</p>
+                            <h3>Kenny Christian Pinangkaan, S.T.</h3>
+                            <p data-i18n="team.kennyBio">Kenny Christian Pinangkaan, S.T. is a North Sulawesi entrepreneur and the founder of Manarou Souvenir, a Manado-based business specializing in local food products and souvenirs. His professional experience spans product development, retail, and marketing for the tourism market. He has also contributed to local initiatives that help culinary entrepreneurs develop their businesses.</p>
                         </div>
                     </article>
                 </div>
@@ -578,16 +572,68 @@
                 <span class="eyebrow" data-i18n="partners.eyebrow">Our partners</span>
                 <h2 class="section-heading" data-i18n="partners.heading">Good things grow when we work together.</h2>
                 <p class="section-copy" data-i18n="partners.description">A thriving creative economy takes a whole ecosystem. We welcome organizations that want to invest their time, experience, and ideas in North Sulawesi’s creative community.</p>
-                <div class="partner-logo-grid" aria-label="Partner logos" data-i18n-aria-label="partners.logosLabel">
-                    <div class="partner-logo-placeholder"><img src="{{ asset('images/partners/adi-sulut.png') }}" alt="ADI Sulut logo"></div>
-                    <div class="partner-logo-placeholder"><img src="{{ asset('images/partners/gemuk.png') }}" alt="Gemuk logo"></div>
-                    <div class="partner-logo-placeholder"><img src="{{ asset('images/partners/ima-2.jpg') }}" alt="IMA logo"></div>
-                    <div class="partner-logo-placeholder"><img src="{{ asset('images/partners/indosat.png') }}" alt="Indosat logo"></div>
-                    <div class="partner-logo-placeholder"><img src="{{ asset('images/partners/kumpul.png') }}" alt="Kumpul logo"></div>
-                    <div class="partner-logo-placeholder"><img src="{{ asset('images/partners/pemkab-minahasa.png') }}" alt="Minahasa Regency Government logo"></div>
-                    <div class="partner-logo-placeholder"><img src="{{ asset('images/partners/pemkot-manado-2.jpg') }}" alt="Manado City Government logo"></div>
-                    <div class="partner-logo-placeholder"><img src="{{ asset('images/partners/satu-tampa.png') }}" alt="Satu Tampa logo"></div>
-                    <div class="partner-logo-placeholder"><img src="{{ asset('images/partners/sid.png') }}" alt="S.Id logo"></div>
+                @php
+                    $partnerLogos = [
+                        ['name' => 'Pemprov Sulut', 'image' => 'images/partners/pemprov-sulut.svg'],
+                        ['name' => 'PANDI GEMUK', 'image' => 'images/partners/gemuk.png'],
+                        ['name' => 'Bank Indonesia', 'image' => 'images/partners/bank-indonesia.png'],
+                        ['name' => 'ADI Sulut', 'image' => 'images/partners/adi-sulut.png'],
+                        ['name' => 'IMA', 'image' => 'images/partners/ima-2.jpg'],
+                        ['name' => 'Indosat', 'image' => 'images/partners/indosat.png'],
+                        ['name' => 'Kumpul', 'image' => 'images/partners/kumpul.png'],
+                        ['name' => 'Minahasa Regency Government', 'image' => 'images/partners/pemkab-minahasa.png'],
+                        ['name' => 'Minahasa Utara Regency Government', 'image' => 'images/partners/minahasa-utara.png'],
+                        ['name' => 'Manado City Government', 'image' => 'images/partners/pemkot-manado-2.jpg'],
+                        ['name' => 'S.Id', 'image' => 'images/partners/sid.png'],
+                        ['name' => 'AI Ignition Indonesia', 'image' => 'images/partners/ai-ignition.png'],
+                        ['name' => 'Gramedia', 'image' => 'images/partners/gramedia.png'],
+                        ['name' => 'BLSDM Komdigi', 'image' => 'images/partners/komdigi.png'],
+                        ['name' => 'Primajasa Foundation', 'image' => 'images/partners/primajasa-foundation.jpg'],
+                        ['name' => 'Gerakan Nasional 1000 Startup Digital', 'image' => 'images/partners/1000-sd.png'],
+                        ['name' => 'JNE Manado', 'image' => 'images/partners/jne-manado.png'],
+                        ['name' => 'IHGMA Sulut', 'image' => 'images/partners/ihgma-sulut.jpg'],
+                        ['name' => 'Genpi Sulut', 'image' => 'images/partners/genpi-sulut.jpg'],
+                        ['name' => 'IPI Sulut', 'image' => 'images/partners/ipi-sulut.jpg'],
+                        ['name' => 'Manado Post', 'image' => 'images/partners/manado-post.png'],
+                        ['name' => 'PT. Satu Tampa Joh.', 'image' => 'images/partners/satu-tampa.png'],
+                        ['name' => 'Big Dade', 'image' => 'images/partners/big-dade.jpg'],
+                        ['name' => 'Manarou Souvenir', 'image' => 'images/partners/manarou.jpg'],
+                        ['name' => 'Christine Klapertaart'],
+                        ['name' => 'Yani Hendicraft', 'image' => 'images/partners/yani-hendicraft.jpg'],
+                        ['name' => 'De Harvest'],
+                        ['name' => 'MDC Pro Solution', 'image' => 'images/partners/mdcpro.png'],
+                        ['name' => 'Polimdo', 'image' => 'images/partners/polimdo.png'],
+                        ['name' => 'Universitas Teknologi Sulawesi Utara', 'image' => 'images/partners/utsu.jpeg'],
+                        ['name' => 'UNSRAT', 'image' => 'images/partners/unsrat.png'],
+                        ['name' => 'UNIMA', 'image' => 'images/partners/unima.png'],
+                        ['name' => 'UNPI', 'image' => 'images/partners/unpi.jpg'],
+                        ['name' => 'Warbiasa.id'],
+                        ['name' => 'Tani Merdeka Indonesia', 'image' => 'images/partners/tani-merdeka.webp'],
+                        ['name' => 'Garuda TV', 'image' => 'images/partners/garuda-tv.jpeg'],
+                        ['name' => 'Perhumas', 'image' => 'images/partners/perhumas.jpg'],
+                    ];
+                    $partnerRows = array_chunk($partnerLogos, (int) ceil(count($partnerLogos) / 2));
+                @endphp
+                <div class="partner-logo-marquee" role="region" aria-label="Partner logos" data-i18n-aria-label="partners.logosLabel">
+                        @foreach ($partnerRows as $partnerRow)
+                            <div class="partner-logo-row">
+                                <div class="partner-logo-track">
+                                    @foreach ([false, true] as $isDuplicate)
+                                        <div class="partner-logo-group" aria-hidden="{{ $isDuplicate ? 'true' : 'false' }}">
+                                            @foreach ($partnerRow as $partnerLogo)
+                                                <div class="partner-logo-placeholder" title="{{ $partnerLogo['name'] }}">
+                                                    @if (isset($partnerLogo['image']))
+                                                        <img src="{{ asset($partnerLogo['image']) }}" alt="{{ $partnerLogo['name'] }} logo">
+                                                    @else
+                                                        <span>{{ $partnerLogo['name'] }}</span>
+                                                    @endif
+                                                </div>
+                                            @endforeach
+                                    </div>
+                                @endforeach
+                            </div>
+                            </div>
+                        @endforeach
                 </div>
             </div>
         </section>
@@ -598,6 +644,7 @@
                     <span class="eyebrow" data-i18n="donors.eyebrow">Donor information</span>
                     <h2 class="section-heading" data-i18n="donors.heading">Support local creative ambition.</h2>
                     <p data-i18n="donors.description">Your contribution helps CREATOR bring entrepreneurs, communities, and partners together to grow North Sulawesi’s creative economy.</p>
+                    <a class="text-link donor-report" href="{{ asset('files/creator-financial-report-2022-2025.pdf') }}" target="_blank" rel="noopener noreferrer"><span data-i18n="donors.financialReport">View financial report (PDF)</span> <span class="arrow" aria-hidden="true">↗</span></a>
                 </div>
                 <div class="donor-account" aria-label="CREATOR bank transfer details" data-i18n-aria-label="donors.accountLabel">
                     <img class="bank-logo" src="{{ asset('images/banksulutgo-logo.jpg') }}" alt="Bank SulutGo logo" data-i18n-alt="donors.bankLogoAlt">
@@ -651,7 +698,7 @@
                         </dl>
                         <h4 data-i18n="contact.socialMedia">Social media</h4>
                         <div class="social-links">
-                            <a href="https://www.linkedin.com/in/creator-sulut-10a55924a?originalSubdomain=id" target="_blank" rel="noopener noreferrer">
+                            <a href="https://www.linkedin.com/company/creative-economy-accelerator/" target="_blank" rel="noopener noreferrer">
                                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5.2 3.5a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1c.5-.9 1.6-1.9 3.3-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.5v-5.7c0-1.4 0-3.1-1.9-3.1s-2.1 1.5-2.1 3v5.8H9V9Z"/></svg>
                                 LinkedIn
                             </a>
@@ -678,6 +725,21 @@
                                 <dd><a href="https://wa.me/6281244195537" target="_blank" rel="noopener noreferrer">+62 812-4419-5537</a></dd>
                             </div>
                         </dl>
+                        <h4 data-i18n="contact.socialMedia">Social media</h4>
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/ladygiroth/" target="_blank" rel="noopener noreferrer">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                                Instagram
+                            </a>
+                            <a href="https://www.linkedin.com/in/lady-grace-jane-giroth-72a36352/" target="_blank" rel="noopener noreferrer">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5.2 3.5a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1c.5-.9 1.6-1.9 3.3-1.9 3.6 0 4.3 2.4 4.3 5.4v6.4h-3.5v-5.7c0-1.4 0-3.1-1.9-3.1s-2.1 1.5-2.1 3v5.8H9V9Z"/></svg>
+                                LinkedIn
+                            </a>
+                            <a href="https://web.facebook.com/ladygiroth/" target="_blank" rel="noopener noreferrer">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6V10h-3v3h3v8h3.9Z"/></svg>
+                                Facebook
+                            </a>
+                        </div>
                     </section>
                 </div>
                 </div>
@@ -746,10 +808,7 @@
             "ticker.growth": "Pertumbuhan berkelanjutan",
             "ticker.sulawesi": "Sulawesi yang lebih kuat",
             "about.eyebrow": "Tentang kami",
-            "about.logoAlt": "Logo Akselerator Ekonomi Kreatif",
-            "about.documents": "Dokumen organisasi",
-            "about.skLink": "Lihat SK KUMHAM CREATOR (PDF)",
-            "about.aktaLink": "Lihat Akta Pendirian Perkumpulan CREATOR (PDF)",
+            "donors.financialReport": "Lihat laporan keuangan (PDF)",
             "about.heading": "Perkumpulan berbasis keanggotaan yang memperkuat ekonomi kreatif Sulawesi Utara.",
             "about.descriptionOne": "Didirikan pada tahun 2020, Akselerator Ekonomi Kreatif (CREATOR) adalah perkumpulan berbasis keanggotaan di Sulawesi Utara, Indonesia. Organisasi ini dibentuk untuk menyatukan para pelaku usaha kreatif, memperkuat kemampuan usaha mereka, dan mendukung kontribusi mereka terhadap pembangunan daerah.",
             "about.descriptionTwo": "CREATOR mendorong kewirausahaan yang bertanggung jawab terhadap lingkungan serta memperluas peluang ekonomi bagi masyarakat lokal.",
@@ -759,10 +818,8 @@
             "about.valueTwoDescription": "Berkembang melalui kolaborasi.",
             "about.valueThree": "Tumbuh dengan kepedulian",
             "about.valueThreeDescription": "Pastikan kemajuan tetap berakar di sini.",
-            "impact.eyebrow": "Dampak kami",
             "impact.heading": "Mengembangkan ekonomi kreatif sejak 2021.",
             "impact.description": "Sejak 2021, CREATOR turut mengembangkan ekonomi kreatif Sulawesi Utara dengan membantu pelaku usaha lokal memperkuat kemampuan bisnis, memanfaatkan perangkat digital, serta terhubung dengan rekan dan calon mitra. CREATOR mempertemukan pelaku usaha kreatif, komunitas, perguruan tinggi, instansi pemerintah, dan mitra industri untuk memperluas akses terhadap pembelajaran, kolaborasi, dan peluang pasar. Upaya ini mendukung pengembangan usaha lokal yang lebih kuat dan partisipasi yang lebih luas dalam ekonomi kreatif daerah.",
-            "vision.eyebrow": "Arah kami",
             "vision.title": "Visi",
             "vision.description": "Ekonomi kreatif yang inklusif, berdaya saing, dan bertanggung jawab terhadap lingkungan, yang menciptakan lapangan kerja serta memperluas peluang ekonomi bagi masyarakat lokal.",
             "mission.title": "Misi",
@@ -776,12 +833,12 @@
             "team.ladyAlt": "Dr. Lady Grace Jane Giroth",
             "team.ladyRole": "Ketua CREATOR",
             "team.ladyBio": "Dr. Lady Grace Jane Giroth, S.S., M.Si., M.Pd. menjabat sebagai Ketua Akselerator Ekonomi Kreatif (CREATOR) di Sulawesi Utara dan mengajar Ilmu Politik di Universitas Pembangunan Indonesia Manado. Beliau meraih gelar doktor Manajemen Pendidikan dari Universitas Negeri Manado. Sebagai akademisi dan wirausaha, beliau memimpin upaya CREATOR untuk menyatukan usaha kreatif, organisasi masyarakat, perguruan tinggi, instansi pemerintah, dan mitra industri guna memperkuat usaha lokal, meningkatkan literasi digital dan AI, serta mendukung pertumbuhan ekonomi kreatif Sulawesi Utara.",
-            "team.andriaAlt": "Andria Wahyudi",
+            "team.andriaAlt": "Andria Kusuma Wahyudi, S.Kom., M.Eng.",
             "team.andriaRole": "Wakil Presiden, Teknologi & Inovasi",
-            "team.andriaBio": "Andria Wahyudi menjabat sebagai Wakil Presiden Bidang Teknologi & Inovasi di Akselerator Ekonomi Kreatif (CREATOR), Sulawesi Utara, Indonesia. Ia adalah pendiri dan CEO BigDade Studio, studio pengembangan gim dan kekayaan intelektual yang berbasis di Manado, serta dosen dan peneliti di Fakultas Ilmu Komputer Universitas Klabat (UNKLAB). Pengalamannya di bidang pengembangan gim, grafika komputer, dan riset produk mendukung upaya CREATOR dalam mendorong inovasi digital bagi usaha kreatif lokal.",
-            "team.kennyAlt": "Kenny Christian Pinangkaan",
+            "team.andriaBio": "Andria Kusuma Wahyudi, S.Kom., M.Eng. menjabat sebagai Wakil Presiden Bidang Teknologi & Inovasi di Akselerator Ekonomi Kreatif (CREATOR), Sulawesi Utara, Indonesia. Ia adalah pendiri dan CEO BigDade Studio, studio pengembangan gim dan kekayaan intelektual yang berbasis di Manado, serta dosen dan peneliti di Fakultas Ilmu Komputer Universitas Klabat (UNKLAB). Pengalamannya di bidang pengembangan gim, grafika komputer, dan riset produk mendukung upaya CREATOR dalam mendorong inovasi digital bagi usaha kreatif lokal.",
+            "team.kennyAlt": "Kenny Christian Pinangkaan, S.T.",
             "team.kennyRole": "Wakil Presiden, Pengembangan Bisnis",
-            "team.kennyBio": "Kenny Christian Pinangkaan adalah wirausaha asal Sulawesi Utara dan pendiri Manarou Souvenir, usaha berbasis di Manado yang bergerak di bidang produk makanan lokal dan cendera mata. Pengalamannya mencakup pengembangan produk, ritel, dan pemasaran untuk sektor pariwisata. Ia juga berkontribusi pada inisiatif lokal yang membantu wirausaha kuliner mengembangkan usahanya.",
+            "team.kennyBio": "Kenny Christian Pinangkaan, S.T. adalah wirausaha asal Sulawesi Utara dan pendiri Manarou Souvenir, usaha berbasis di Manado yang bergerak di bidang produk makanan lokal dan cendera mata. Pengalamannya mencakup pengembangan produk, ritel, dan pemasaran untuk sektor pariwisata. Ia juga berkontribusi pada inisiatif lokal yang membantu wirausaha kuliner mengembangkan usahanya.",
             "programs.eyebrow": "Program kami",
             "programs.heading": "Dukungan nyata untuk mewujudkan kreativitas.",
             "programs.imagePlaceholder": "Tempat foto program",
